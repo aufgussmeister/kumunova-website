@@ -28,7 +28,11 @@
     teal: ['#125059', '#1a6872', '#24808b', '#4aa0a9', '#83c2c8'],
     ochre: ['#9a6a0c', '#bd8413', '#dba021', '#eab94c', '#f3d388'],
     slate: ['#2f3f63', '#40547f', '#536a99', '#768bb5', '#a5b4d1'],
-    moss: ['#37573b', '#476e4b', '#5b885f', '#7da680', '#aac8ab']
+    moss: ['#37573b', '#476e4b', '#5b885f', '#7da680', '#aac8ab'],
+    green: ['#0f6b3f', '#148a50', '#23a565', '#57c08b', '#9bdcb9'],
+    sky: ['#14598a', '#1c74b0', '#2f90d0', '#66b1e2', '#a8d4f0'],
+    plum: ['#5a2c55', '#743b6e', '#8f5088', '#ae78a8', '#d0abcc'],
+    rose: ['#8a4a3a', '#a65f4c', '#bf7863', '#d49a88', '#e8c3b7']
   };
   const PADS = [
     { x: -96, y: -408, rx: 92, ry: 45, w: 1.2 },
@@ -36,10 +40,14 @@
     { x: -62, y: -532, rx: 86, ry: 42, w: 1 },
     { x: 58, y: -546, rx: 84, ry: 42, w: 1 },
     { x: 0, y: -466, rx: 142, ry: 64, w: 2.2, main: true },
-    { x: -232, y: -372, rx: 60, ry: 34, w: .8, c: OTHER.teal, name: 'Gestionale' },
-    { x: -190, y: -496, rx: 56, ry: 33, w: .7, c: OTHER.ochre, name: 'Posta' },
-    { x: 192, y: -504, rx: 57, ry: 33, w: .7, c: OTHER.slate, name: 'Contabilità' },
-    { x: 238, y: -374, rx: 60, ry: 35, w: .8, c: OTHER.moss, name: 'Archivio' }
+    { x: -234, y: -350, rx: 50, ry: 28, w: .55, c: OTHER.teal, name: 'Gestionale' },
+    { x: -262, y: -434, rx: 50, ry: 28, w: .5, c: OTHER.green, name: 'WhatsApp' },
+    { x: -224, y: -516, rx: 46, ry: 27, w: .45, c: OTHER.ochre, name: 'Posta' },
+    { x: -168, y: -594, rx: 50, ry: 28, w: .45, c: OTHER.plum, name: 'Centralino' },
+    { x: 172, y: -600, rx: 50, ry: 28, w: .45, c: OTHER.rose, name: 'Calendario' },
+    { x: 228, y: -520, rx: 50, ry: 28, w: .45, c: OTHER.slate, name: 'Contabilità' },
+    { x: 266, y: -436, rx: 50, ry: 28, w: .5, c: OTHER.sky, name: 'Telegram' },
+    { x: 238, y: -352, rx: 48, ry: 28, w: .55, c: OTHER.moss, name: 'Archivio' }
   ];
   const TRUNK = 226;
 
@@ -183,8 +191,8 @@
     }
 
     // Inquadrature: [centro x, alto, basso, larghezza minima visibile]
-    const wide = [[-52, -262, 64, 330], [8, -128, 346, 480], [0, -330, 84, 420], [2, -606, 52, 560], [4, -626, 356, 580]];
-    const tall = [[-45, -240, 60, 320], [6, -112, 338, 530], [0, -310, 90, 330], [2, -596, 40, 600], [4, -606, 380, 600]];
+    const wide = [[-52, -262, 64, 330], [8, -128, 346, 480], [0, -330, 84, 420], [2, -644, 52, 610], [4, -650, 356, 620]];
+    const tall = [[-45, -240, 60, 320], [6, -112, 338, 530], [0, -310, 90, 330], [2, -640, 40, 640], [4, -640, 380, 640]];
     function camera(s) {
       const set = W / H < 1.15 ? tall : wide;
       const i = Math.min(3, Math.floor(s)), t = ease(clamp(s - i));
@@ -462,7 +470,7 @@
         // disco di luce che sorge dietro la chioma
         const rise = range(s, 1.5, 3);
         cx.fillStyle = COLORS.disc;
-        cx.beginPath(); cx.arc(20, lerp(230, -384, rise), 222, 0, 7); cx.fill();
+        cx.beginPath(); cx.arc(20, lerp(230, -400, rise), 236, 0, 7); cx.fill();
         building(cx, lerp(1, .34, range(s, 1.3, 2.6)));
         cx.fillStyle = COLORS.soil; cx.fillRect(L, 0, R - L, B + 2);
         // strati del terreno
