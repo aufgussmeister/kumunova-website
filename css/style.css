@@ -97,10 +97,20 @@ nav a:hover { color: var(--brand-deep); }
 .way li strong { color: var(--ink); }
 .way .intro { color: var(--ink); }
 
-.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); }
-.desk ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 48px); }
-.desk li { color: var(--soft); border-top: 2px solid var(--ink); padding-top: 14px; }
-.desk strong, .free strong { display: block; color: var(--ink); font-size: 20px; line-height: 1.25; margin-bottom: 6px; font-weight: 650; }
+/* Kumudesk */
+.product { background: #edf3f2; }
+.desk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(36px, 6vw, 96px); align-items: end; }
+.desk .intro { margin: 0; font-size: 18px; }
+picture, picture img { display: block; width: 100%; height: auto; }
+.hero-shot { margin-top: clamp(40px, 5vw, 72px); }
+.feature { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin-top: clamp(64px, 7vw, 104px); }
+.feature:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.feature:nth-of-type(even) picture { order: -1; }
+.feature h3 { font-size: clamp(27px, 2.6vw, 36px); }
+.feature p { margin-top: 16px; color: var(--soft); }
+.feature ul { margin-top: 22px; border-top: 1px solid #c3d1ce; }
+.feature li { padding: 11px 0; border-bottom: 1px solid #c3d1ce; font-weight: 550; }
+.free strong { display: block; font-size: 20px; line-height: 1.25; margin-bottom: 6px; font-weight: 650; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
 .tabs button { font: inherit; font-weight: 600; min-height: 46px; padding: 8px 18px; border: 1.5px solid #8ba19d; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
@@ -116,9 +126,9 @@ nav a:hover { color: var(--brand-deep); }
 figure { margin: 0; }
 figcaption, .note { margin-top: 14px; font-size: 15px; color: var(--soft); }
 .note { margin-top: 40px; }
-.screen { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 44px -18px rgba(15, 43, 41, .35); font-size: 15px; line-height: 1.45; }
-.screen .bar { display: flex; justify-content: space-between; gap: 16px; padding: 13px 22px; background: var(--brand-deep); color: #fff; font-weight: 700; }
-.screen .bar span { font-weight: 500; text-align: right; }
+.screen { background: #fff; border-radius: 12px; border: 1px solid #d5dfdd; overflow: hidden; box-shadow: 0 18px 44px -18px rgba(15, 43, 41, .35); font-size: 15px; line-height: 1.45; }
+.screen .bar { display: flex; align-items: center; gap: 9px; padding: 12px 22px; background: var(--soil); color: #fff; font-weight: 700; }
+.screen .bar span { margin-left: auto; font-weight: 500; text-align: right; color: #c4d5d1; }
 .screen .body { padding: 22px; }
 .screen .item { font-size: 21px; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
 .screen .item span { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--soft); }
@@ -164,11 +174,13 @@ footer a { margin-left: auto; padding: 10px 0; }
   .chapters .lead { font-size: 20px; }
   h1 { font-size: 34px; }
   .button { margin-top: 20px; }
-  .two, .name, .way, .steps, .case { grid-template-columns: minmax(0, 1fr); }
+  .two, .name, .way, .steps, .case, .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-rows: none; row-gap: 56px; }
   .steps article { display: block; grid-row: auto; }
   .name > div { padding: 20px 0; }
   .name > div + div { border-top: 1px solid var(--line); }
+  .feature picture, .feature:nth-of-type(even) picture { order: 2; max-width: 400px; margin-inline: auto; }
+  .hero-shot picture { max-width: 380px; margin-inline: auto; }
   .way canvas { order: 2; height: 340px; min-height: 0; }
   .way > div { padding-bottom: 0; }
   #radici, #tronco, #chioma, #orizzonte { scroll-margin-top: 50svh; }
@@ -178,7 +190,7 @@ footer a { margin-left: auto; padding: 10px 0; }
   .track li { font-size: 0; }
   .track [aria-current] { font-size: 14px; white-space: nowrap; }
   body { font-size: 16px; }
-  .desk ul, .free ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .free ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .intro { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {

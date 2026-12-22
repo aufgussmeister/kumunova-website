@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Schermate Kumudesk</title>
+<style>
+@font-face{font-family:IS;src:url(../fonts/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--r:#b52d18;--rv:#d43a22;--ink:#10211f;--soft:#566966;--soil:#0f2b29;--line:#e2e9e8;--bg:#f3f6f5;--pale:#fbece6;--green:#1f7a5c;--ochre:#b67d0d;--blue:#2c6f9e}
+body{font:14px/1.4 IS;color:var(--ink);background:transparent;width:1800px;padding:60px}
+ul{list-style:none}b{font-weight:650}small{font-size:12px;color:var(--soft)}
+.shot{position:relative;margin-bottom:80px}
+/* applicazione */
+.app{display:grid;grid-template-columns:206px 1fr;background:var(--bg);overflow:hidden}
+.side{background:var(--soil);color:#c4d5d1;padding:20px 14px;display:flex;flex-direction:column;gap:3px}
+.brand{display:flex;gap:9px;align-items:center;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.02em;padding:0 8px 18px}
+.brand img{width:26px}
+.side a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:7px;font-weight:500}
+.side a.on{background:#1f423e;color:#fff}
+.side a i{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:650;background:var(--rv);color:#fff;border-radius:9px;padding:1px 7px}
+.side .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px;color:#fff}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.main{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.top{display:flex;align-items:center;gap:14px}
+.top h1{font-size:23px;letter-spacing:-.02em;font-weight:650}
+.search{margin-left:auto;display:flex;gap:9px;align-items:center;width:300px;padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--soft)}
+.btn{background:var(--r);color:#fff;font-weight:600;padding:9px 15px;border-radius:8px;white-space:nowrap}
+.btn.w{background:#fff;color:var(--ink);border:1px solid #cdd8d6}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:15.5px;font-weight:650;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.card h2 small{font-weight:500}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi .card{padding:13px 16px;color:var(--soft)}.kpi b{display:block;font-size:29px;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.kpi .bad b{color:var(--r)}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:650;color:#fff;flex:none}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12.5px 8px 12.5px 0;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;font-weight:500;color:var(--soft);border:0;padding-top:0}
+.pb{height:6px;border-radius:3px;background:#e2e9e8;width:104px}.pb i{display:block;height:100%;border-radius:3px;background:var(--soil)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:2px 8px;background:#e6efed;color:#24504a;white-space:nowrap}
+.tag.r{background:var(--pale);color:#99230f}.tag.g{background:#dff1ea;color:#155b43}.tag.o{background:#fbf0d8;color:#7a5204}.tag.b{background:#e2eef6;color:#1d5379}
+.todo li{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:10px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border:0;padding-top:0}.todo .i{margin-top:1px;color:var(--r)}
+.todo span{display:block;color:var(--soft);font-size:12.5px}
+/* portatile */
+.lap{width:1500px;position:relative}
+.lid{width:1330px;margin:0 auto;background:#111918;border-radius:26px 26px 6px 6px;padding:24px 24px 26px;box-shadow:inset 0 0 0 2px #3a4745,inset 0 0 0 5px #0a100f;position:relative}
+.lid::before{content:"";position:absolute;top:10px;left:50%;width:6px;height:6px;border-radius:50%;background:#2d3b39}
+.lid .app{width:1282px;height:802px;border-radius:5px}
+.base{height:30px;margin-top:-2px;border-radius:4px 4px 26px 26px;background:linear-gradient(#e9eeed,#c3cdcb 28%,#9eaaa8 80%,#74817f);position:relative}
+.base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:220px;height:11px;border-radius:0 0 12px 12px;background:linear-gradient(#99a5a3,#bcc6c4)}
+.floor{height:26px;margin:0 70px;background:radial-gradient(closest-side,rgba(10,30,28,.42),transparent);transform:translateY(-6px)}
+/* telefono */
+.ph{width:312px;height:642px;background:#0b1211;border-radius:50px;padding:11px;box-shadow:inset 0 0 0 2px #56625f,0 34px 54px -20px rgba(8,28,26,.55),0 8px 18px rgba(8,28,26,.2);position:relative}
+.ph .sc{background:var(--bg);height:100%;border-radius:40px;overflow:hidden;display:flex;flex-direction:column}
+.ph::after{content:"";position:absolute;top:21px;left:50%;transform:translateX(-50%);width:86px;height:23px;border-radius:12px;background:#0b1211}
+.st{display:flex;justify-content:space-between;padding:14px 26px 8px;font-weight:650;font-size:13px}
+.st i{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;margin-top:3px}.st i::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor}
+.pbd{padding:8px 16px;display:grid;gap:11px;align-content:start}
+.pbd h1{font-size:19px;line-height:1.18;letter-spacing:-.02em}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pic{border-radius:9px;overflow:hidden;display:block;width:100%}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.steps i{height:6px;border-radius:3px;background:#d9e3e1}.steps .d{background:var(--soil)}.steps .n{background:var(--rv)}
+.rec{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--r);color:#fff;font-weight:650;border-radius:13px;padding:14px;font-size:15px}
+/* ritagli per lo schermo del telefono */
+.tel{width:400px;padding:4px 10px 24px}.tel .card{box-shadow:0 16px 30px -20px rgba(8,28,26,.45)}
+/* dettagli */
+.det{width:1040px;height:680px;border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px #d5dfdd,0 30px 60px -28px rgba(8,28,26,.45);padding:26px 28px}
+.gantt{display:grid;grid-template-columns:138px repeat(8,1fr);position:relative;font-size:13px}
+.gantt>:not(.now){height:43px;border-top:1px solid var(--line);display:flex;align-items:center}
+.gantt .h{height:28px;border:0;color:var(--soft);font-size:12px}
+.gantt .c{border-left:1px solid #eef2f1}
+.bar{position:relative;z-index:1;border:0!important;height:25px!important;margin:9px 3px;border-radius:6px;color:#fff;padding:0 10px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.now{position:absolute;top:22px;bottom:0;width:2px;background:var(--rv);z-index:2}.now::before{content:"oggi";position:absolute;top:-19px;left:50%;transform:translateX(-50%);color:var(--r);font-size:12px;font-weight:650}
+.chk li{display:flex;gap:9px;align-items:center;padding:8.5px 0;border-top:1px solid var(--line)}.chk li .tag{margin-left:auto}
+.wk{display:grid;grid-template-columns:150px repeat(5,1fr);gap:7px}
+.wk .p{display:flex;gap:10px;align-items:center;font-weight:600}.wk .d{font-size:13px;color:var(--soft);font-weight:600;padding:0 4px 4px}
+.sl{border-radius:9px;padding:9px 11px;font-size:12.5px;font-weight:600;line-height:1.3;height:74px}.sl span{display:block;font-weight:450;opacity:.85}
+/* chat */
+.chat{flex:1;background:#e9e4dc;padding:12px 11px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.bub{background:#fff;border-radius:11px;padding:8px 10px;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.08)}.bub.me{align-self:flex-end;background:#d8f3d0}
+.bub small{display:block;text-align:right;font-size:10.5px;margin-top:2px}
+.wave{display:flex;align-items:center;gap:2px;height:26px}.wave i{width:2.5px;border-radius:2px;background:#5b6f6b}
+.flow{display:grid;grid-template-columns:300px 74px 1fr;align-items:center;height:100%}
+.field{display:grid;grid-template-columns:122px 1fr;padding:9px 0;border-top:1px solid var(--line)}.field span{color:var(--soft)}
+</style></head><body><script>
+const P={home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',job:'M4 7h16v12H4zM9 7V4h6v3M4 12h16',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',cart:'M3 7h12v10H3zM15 10h3l3 3v4h-6M7 19.500a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600M17.500 19.500a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600',msg:'M4 5h16v11H10l-4 4v-4H4z',ppl:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M3 20c0-3.600 2.600-6 6-6s6 2.400 6 6M16 4.600a3.300 3.300 0 0 1 0 6M17.500 14.400c2.100.7 3.500 2.700 3.500 5.600',find:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l4 4',warn:'M12 4l9 16H3zM12 10v4M12 17v.1',ok:'M5 12.500l4.500 4.500L19 7.500',mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3M6 12a6 6 0 0 0 12 0M12 18v3',go:'M4 12h16M14 6l6 6-6 6',clock:'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 8v4l3 2'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const av=(t,c)=>`<span class="av" style="background:${c}">${t}</span>`;
+const A={L:av('LB','#2c6f9e'),S:av('SR','#8f5088'),D:av('DM','#1f7a5c'),G:av('GF','#b05f2a')};
+// piccole illustrazioni al posto delle foto di cantiere
+const boiler=`<svg class="pic" viewBox="0 0 130 92"><path fill="#cfd9d6" d="M0 0h130v92H0z"/><path fill="#bcc9c5" d="M0 74h130v18H0z"/><path fill="none" stroke="#b9713f" stroke-width="5" d="M50 62v18h-34V92M62 62v30M76 62v14h38V92"/><path fill="none" stroke="#d99360" stroke-width="1.500" d="M49 62v17M61 62v30M75 62v13h38"/><rect x="38" y="12" width="50" height="52" rx="5" fill="#fff"/><path fill="#e3eae8" d="M76 12h7a5 5 0 0 1 5 5v42a5 5 0 0 1-5 5h-7z"/><rect x="46" y="44" width="24" height="10" rx="2" fill="#10211f"/><circle cx="51" cy="49" r="1.800" fill="#57c08b"/><path stroke="#9db4b1" stroke-width="8" d="M63 12V0"/></svg>`;
+const floor=`<svg class="pic" viewBox="0 0 130 92"><path fill="#e8dfd3" d="M0 0h130v46H0z"/><path fill="#d8ccbc" d="M0 0h34v60L0 92z"/><path fill="#b9b4ac" d="M34 46h96v46H0z"/><path fill="#cbc6be" d="M34 46h96v10L18 74z"/><rect x="62" y="10" width="34" height="28" fill="#cfe4ee"/><path stroke="#fff" stroke-width="3" d="M79 10v28M62 24h34"/><path fill="none" stroke="#d43a22" stroke-width="2.500" d="M44 60h70M36 68h84M28 77h98M44 60l-8 8M120 68l6 9"/></svg>`;
+const wall=`<svg class="pic" viewBox="0 0 130 92"><path fill="#ddd3c6" d="M0 0h130v92H0z"/><path fill="#c9bba9" d="M0 78h130v14H0z"/><path fill="none" stroke="#8d5c3c" stroke-width="9" d="M22 0v52h84v40"/><path fill="none" stroke="#2f90d0" stroke-width="3.500" d="M20 0v50h84v42"/><path fill="none" stroke="#d43a22" stroke-width="3.500" d="M25 0v45h84v47"/><rect x="50" y="62" width="22" height="14" rx="2" fill="#fff"/></svg>`;
+const side=on=>`<div class="side"><div class="brand"><img src="../img/marchio-chiaro.svg">Kumudesk</div>${[['home','Oggi'],['job','Commesse'],['cal','Pianificazione'],['doc','Documenti'],['cart','Ordini'],['msg','Messaggi',7],['ppl','Persone']].map(([i,t,n])=>`<a class="${t==on?'on':''}">${ic(i)}${t}${n?`<i>${n}</i>`:''}</a>`).join('')}<div class="me">${A.S}<span>Sara<br><small style="color:#9fb8b3">Responsabile commesse</small></span></div></div>`;
+const job=(n,c,t,k,p,a,x)=>`<tr><td><b>${n}</b><br><small>${c}</small></td><td><span class="tag ${k}">${t}</span></td><td><div class="pb"><i style="width:${p}%"></i></div></td><td>${a}</td><td>${x}</td></tr>`;
+const dash=`<div class="app">${side('Oggi')}<div class="main">
+<div class="top"><h1>Oggi, martedì 12 maggio</h1><div class="search">${ic('find')}Cerca o fai una domanda</div><span class="btn">Nuova commessa</span></div>
+<div class="kpi"><div class="card"><b>14</b>commesse aperte</div><div class="card bad"><b>2</b>in ritardo</div><div class="card"><b>6</b>consegne in settimana</div><div class="card"><b>5</b>da approvare</div></div>
+<div style="display:grid;grid-template-columns:1fr 322px;gap:16px">
+<div class="card"><h2>Commesse in corso <small>ordinate per urgenza</small></h2><table><tr><th>Commessa<th>Fase<th>Avanzamento<th><th>Prossimo passo</tr>
+${job('Ristrutturazione, via dei Tigli','Casa privata','Cantiere','o',62,A.L,'Confermare la caldaia')}
+${job('Centrale termica, scuola Pascoli','Ente pubblico','In ritardo','r',45,A.D,'Sollecitare i collettori')}
+${job('Bagni, hotel Belvedere','Struttura ricettiva','Cantiere','o',78,A.G,'Collaudo venerdì')}
+${job('Fotovoltaico, officina Riva','Azienda','Pratiche','b',30,A.L,'Firma del cliente')}
+${job('Climatizzazione, studio Alfieri','Ufficio','Ordini','b',22,A.G,'Scegliere il fornitore')}
+${job('Pompa di calore, casa Monti','Casa privata','Pronta a partire','g',18,A.D,'Squadra assegnata')}
+</table></div>
+<div class="card"><h2>Da decidere</h2><ul class="todo">
+<li>${ic('warn')}<div><b>La caldaia arriva 3 giorni dopo</b><span>Spostare la posa a lunedì 18?</span></div></li>
+<li>${ic('doc')}<div><b>DURC in scadenza</b><span>Subappaltatore, richiesta già pronta</span></div></li>
+<li>${ic('job')}<div><b>Variante dal cantiere</b><span>Presa d’acqua in più, da preventivare</span></div></li>
+<li>${ic('ppl')}<div><b>Giovedì manca un tecnico</b><span>Due persone disponibili</span></div></li></ul></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+${[['WhatsApp, 9:42',floor,'Massetto finito','via dei Tigli'],['Telegram, 9:15',wall,'Tracce chiuse nel bagno 204','hotel Belvedere'],['Posta, 8:50',boiler,'Nuova data per la caldaia','via dei Tigli']].map(([c,p,t,j])=>`<div class="card" style="display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:14px">${p}<div><small>${c}</small><br><b>${t}</b><br><small>Collegato a ${j}</small></div></div>`).join('')}
+</div></div></div>`;
+const phone=`<div class="ph"><div class="sc"><div class="st">9:41<i></i></div><div class="pbd"><small>La tua giornata, Luca</small><h1>Ristrutturazione, via dei Tigli</h1><div class="steps"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div>
+<div class="card" style="padding:12px 14px"><b>Da fare oggi</b><ul class="chk" style="margin-top:7px"><li>${ic('ok')}Foto del massetto</li><li>${ic('clock')}Misure del bagno</li><li>${ic('clock')}Firma del rapporto</li></ul></div>
+<div class="pics">${floor}${boiler}</div><div class="card" style="padding:12px 14px"><b>La caldaia arriva lunedì 18</b><br><small>Il piano di lavoro è già aggiornato</small></div></div><div style="margin-top:auto;padding:0 16px 22px"><div class="rec">${ic('mic')}Racconta com’è andata</div></div></div></div>`;
+const bar=(r,a,b,t,c)=>`<div class="bar" style="grid-row:${r};grid-column:${a}/${b};background:${c}">${t}</div>`;
+const rows=['Sopralluogo','Demolizioni','Impianti','Massetti','Caldaia','Collaudo'];
+const commessa=`<div class="det"><div class="top" style="margin-bottom:18px"><div><small>Commessa 26-041</small><h1>Ristrutturazione, via dei Tigli</h1></div><span class="tag o" style="margin-left:6px">Cantiere</span><span class="btn w" style="margin-left:auto">Registra variante</span><span class="btn">Prepara SAL</span></div>
+<div class="card" style="margin-bottom:16px"><h2>Tappe <small>calcolate dal modello “Ristrutturazione con impianti”</small></h2><div class="gantt"><div class="h" style="grid-row:1;grid-column:1"></div>${[6,13,20,27].map((d,i)=>`<div class="h" style="grid-row:1;grid-column:${2+i}">${d} apr</div>`).join('')}${[4,11,18,25].map((d,i)=>`<div class="h" style="grid-row:1;grid-column:${6+i}">${i==1?'':d+' mag'}</div>`).join('')}
+${rows.map((r,i)=>`<div style="grid-row:${i+2};grid-column:1"><b>${r}</b></div>`+[...Array(8)].map((_,k)=>`<div class="c" style="grid-row:${i+2};grid-column:${k+2}"></div>`).join('')).join('')}
+${bar(2,2,3,'Fatto','#24504a')}${bar(3,3,5,'Fatto','#24504a')}${bar(4,4,7,'Fatto','#24504a')}${bar(5,6,8,'In corso','#b67d0d')}${bar(6,8,9,'Dal 18','#b52d18')}${bar(7,9,10,'Previsto','#8ba19d')}
+<div class="now" style="left:calc(138px + (100% - 138px)*.652)"></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="card"><h2>Documenti <small>7 di 9</small></h2><ul class="chk"><li>${ic('doc')}Notifica preliminare<span class="tag g">Presente</span></li><li>${ic('doc')}DURC subappaltatore<span class="tag o">Scade il 20</span></li><li>${ic('doc')}Conformità impianto<span class="tag">A fine lavori</span></li></ul></div>
+<div class="card"><h2>Ordini <small>4 fornitori</small></h2><ul class="chk"><li>${ic('cart')}Tubi e raccordi<span class="tag g">Arrivati</span></li><li>${ic('cart')}Caldaia a condensazione<span class="tag r">+3 giorni</span></li><li>${ic('cart')}Sanitari<span class="tag b">In viaggio</span></li></ul></div></div></div>`;
+const wv=[6,12,20,14,24,10,18,26,12,8,16,22,10,14,20,8,12,18,24,9,14,7,11,16,8].map(h=>`<i style="height:${h}px"></i>`).join('');
+const messaggi=`<div class="det" style="padding:0 34px 0 40px"><div class="flow"><div class="ph" style="width:292px;height:604px"><div class="sc"><div class="st">9:42<i></i></div><div style="display:flex;gap:10px;align-items:center;padding:6px 16px 10px;font-weight:650"><img src="../img/marchio.svg" width="28">Archivio cantieri</div><div class="chat"><div class="bub me">${floor}<div style="margin-top:6px">Massetto finito al primo piano</div><small>9:40</small></div><div class="bub me"><div class="wave">${wv}</div><small>0:18</small></div><div class="bub">Ricevuto. È il cantiere di <b>via dei Tigli</b>?<small>9:41</small></div><div class="bub me">Sì<small>9:42</small></div><div class="bub">Grazie, ho aggiornato la commessa.<small>9:42</small></div></div></div></div>
+<div style="color:var(--rv);display:grid;place-items:center"><svg class="i" style="width:44px;height:44px" viewBox="0 0 24 24"><path d="${P.go}"/></svg></div>
+<div class="card" style="padding:24px 26px"><h2 style="font-size:20px">Che cosa ha capito Kumudesk</h2><div class="field"><span>Commessa</span><b>Ristrutturazione, via dei Tigli</b></div><div class="field"><span>Avanzamento</span><b>Massetti al primo piano, finiti</b></div><div class="field"><span>Dal vocale</span><div>“Domani serve asciutto prima di chiudere, e manca una presa d’acqua in cucina.”</div></div><div class="field"><span>Da valutare</span><div><span class="tag o">Possibile variante</span> <b>Presa d’acqua in più</b></div></div><div class="field"><span>Foto</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${floor}${wall}${boiler}</div></div><div style="display:flex;gap:10px;margin-top:16px"><span class="btn">Conferma</span><span class="btn w">Correggi</span></div></div></div></div>`;
+const sl=(t,s,c,f='#fff')=>`<div class="sl" style="background:${c};color:${f}">${t}<span>${s}</span></div>`,no=`<div class="sl" style="background:#e9efed"></div>`;
+const T=s=>sl('Via dei Tigli',s,'#d5e6e2','#143f39'),H=s=>sl('Hotel Belvedere',s,'#f7e2da','#74301d'),Sc=s=>sl('Scuola Pascoli',s,'#dbe8f2','#1c4a6c'),M=s=>sl('Casa Monti',s,'#ebe0ea','#583253');
+const who=(a,n,r)=>`<div class="p">${a}<span>${n}<br><small style="font-weight:450">${r}</small></span></div>`;
+const avviso=`<span style="color:var(--r)">${ic('warn')}</span><div><b>Mercoledì Dario resta fermo.</b> I collettori arrivano giovedì.</div>`;
+const piano=`<div class="det" style="height:auto"><div class="top" style="margin-bottom:20px"><h1>Settimana dall’11 al 15 maggio</h1><span class="btn w" style="margin-left:auto">Sede Nord</span><span class="btn">Assegna</span></div>
+<div class="card"><div class="wk"><div></div>${['Lun 11','Mar 12','Mer 13','Gio 14','Ven 15'].map((d,i)=>`<div class="d" style="${i==1?'color:var(--r)':''}">${d}</div>`).join('')}
+${who(A.L,'Luca','Idraulico')}${T('Impianti')}${T('Massetti')}${T('Massetti')}${H('Bagno 204')}${H('Collaudo')}
+${who(A.D,'Dario','Termotecnico')}${Sc('Centrale')}${Sc('Centrale')}<div class="sl" style="background:#fff;border:2px dashed #d43a22;color:#99230f">Scuola Pascoli<span>Mancano i collettori</span></div>${M('Avvio')}${M('Posa')}
+${who(A.G,'Giulia','Elettricista')}${H('Bagni')}${H('Bagni')}${T('Quadro')}${sl('Permesso','Tutto il giorno','#e2e9e8','#10211f')}${H('Collaudo')}
+${who(av('NP','#5a6b2f'),'Nadir','Apprendista')}${T('Con Luca')}${T('Con Luca')}${M('Materiali')}${M('Con Dario')}${no}</div></div>
+<div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;background:var(--pale);border-color:#f1d0c4"><span style="color:var(--r)">${ic('warn')}</span><div><b>Mercoledì Dario resta fermo.</b> I collettori arrivano giovedì. Può anticipare il sopralluogo a casa Monti.</div><span class="btn" style="margin-left:auto">Sposta Dario</span></div></div>`;
+document.body.innerHTML=`
+<div class="shot" id="kumudesk-panoramica" style="width:1640px;padding:10px 0 0"><div class="lap"><div class="lid">${dash}</div><div class="base"></div><div class="floor"></div></div><div style="position:absolute;right:20px;bottom:18px">${phone}</div></div>
+<div class="shot" id="kumudesk-telefono" style="width:400px;padding:24px 44px 60px">${phone}</div>
+<div class="shot" id="kumudesk-commessa" style="width:1120px;padding:20px 40px 60px">${commessa}</div>
+<div class="shot" id="kumudesk-messaggi" style="width:1120px;padding:20px 40px 60px">${messaggi}</div>
+<div class="shot tel" id="kumudesk-commessa-telefono"><div class="card" style="margin-bottom:12px">${commessa.split('<div class="card"><h2>Documenti')[1].split('</ul></div>')[0].replace(/^/,'<h2>Documenti')}</ul></div><div class="card">${commessa.split('<div class="card"><h2>Ordini')[1].split('</ul></div>')[0].replace(/^/,'<h2>Ordini')}</ul></div></div>
+<div class="shot" id="kumudesk-messaggi-telefono" style="width:380px;padding:20px 44px 60px">${messaggi.split('<div class="flow">')[1].split('<div style="color:var(--rv)')[0]}</div>
+<div class="shot tel" id="kumudesk-piano-telefono"><div class="card" style="padding:14px"><div class="wk" style="grid-template-columns:92px 1fr 1fr"><div></div><div class="d">Mar 12</div><div class="d">Mer 13</div>${[['Luca','Idraulico',T('Massetti'),T('Massetti')],['Dario','Termotecnico',Sc('Centrale'),'<div class="sl" style="background:#fff;border:2px dashed #d43a22;color:#99230f">Scuola Pascoli<span>Mancano i collettori</span></div>'],['Giulia','Elettricista',H('Bagni'),T('Quadro')],['Nadir','Apprendista',T('Con Luca'),M('Materiali')]].map(([n,r,a,b])=>`<div class="p"><span>${n}<br><small style="font-weight:450">${r}</small></span></div>${a}${b}`).join('')}</div></div><div class="card" style="margin-top:12px;display:flex;gap:12px;background:var(--pale);border-color:#f1d0c4">${avviso}</div></div>
+<div class="shot" id="kumudesk-piano" style="width:1120px;padding:20px 40px 60px">${piano}</div>`;
+</script></body></html>

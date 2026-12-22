@@ -21,6 +21,7 @@ Il sito pubblicato è visibile a chiunque abbia l'indirizzo, anche quando il rep
 | Testi | `index.html` |
 | Rosso del marchio | `--brand` e `--brand-deep` in `css/style.css`, `COLORS.brand` in `js/scene.js`, `guide` in `js/figures.js`, `img/*.svg` |
 | Parole sulle radici | `NODES` in `js/scene.js` |
+| Schermate di Kumudesk | `render/schermate.html`, poi `node render/genera.js` (richiede Playwright) |
 | Esempi per settore | sezione `settori` in `index.html` |
 | Piattaforme nella chioma | `PADS` in `js/scene.js` |
 | Aspetto e gesti delle due persone | `js/figures.js`, `GUIDE` e `CLIENT` in `js/scene.js` |
