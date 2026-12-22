@@ -30,6 +30,7 @@ Il sito pubblicato è visibile a chiunque abbia l'indirizzo, anche quando il rep
 ## Prima del lancio
 
 - Aggiungere i contatti.
+- Togliere le due scritte "Sito di prova" da `index.html` (menu e piè di pagina).
 - Togliere la riga `robots` / `noindex` da `index.html`, che ora tiene il sito fuori dai motori di ricerca.
 
 Il carattere Instrument Sans è incluso in `fonts/` (licenza SIL Open Font License 1.1) e non viene caricato da Google.

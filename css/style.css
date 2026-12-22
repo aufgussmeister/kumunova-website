@@ -32,7 +32,9 @@ a { color: inherit; }
 
 header { position: sticky; top: 0; z-index: 10; height: var(--head); padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #fff; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -.02em; text-decoration: none; }
-nav { display: flex; gap: clamp(14px, 2.2vw, 32px); font-size: 16px; }
+.test { margin-right: auto; padding: 3px 10px; border-radius: 4px; background: var(--pale); color: #99230f; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.logo img, .test { flex: none; }
+nav { flex: none; display: flex; gap: clamp(14px, 2.2vw, 32px); font-size: 16px; }
 nav a { text-decoration: none; padding: 10px 0; }
 nav a:hover { color: var(--brand-deep); }
 
@@ -163,7 +165,8 @@ footer a { margin-left: auto; padding: 10px 0; }
 }
 @media (max-width: 860px) {
   :root { --head: 56px; }
-  nav a:not(:nth-child(2)):not(:nth-child(3)) { display: none; }
+  nav a:not(:nth-child(2)) { display: none; }
+  header { gap: 12px; }
   .stage { height: 50svh; z-index: 2; }
   .rail { display: none; }
   .chapters { margin-top: 0; }
@@ -184,6 +187,9 @@ footer a { margin-left: auto; padding: 10px 0; }
   .way canvas { order: 2; height: 340px; min-height: 0; }
   .way > div { padding-bottom: 0; }
   #radici, #tronco, #chioma, #orizzonte { scroll-margin-top: 50svh; }
+}
+@media (max-width: 420px) {
+  nav { display: none; }
 }
 @media (max-width: 560px) {
   /* sul telefono resta scritta solo la tappa in corso */
