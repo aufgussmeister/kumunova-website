@@ -22,7 +22,7 @@ Il sito pubblicato è visibile a chiunque abbia l'indirizzo, anche quando il rep
 | Rosso del marchio | `--brand` e `--brand-deep` in `css/style.css`, `COLORS.brand` in `js/scene.js`, `guide` in `js/figures.js`, `img/*.svg` |
 | Parole sulle radici | `NODES` in `js/scene.js` |
 | Logo e icone per social e documenti | `img/logo/`, `img/marchio*.svg`, `img/favicon.svg` |
-| Schermate di Kumuframe e Kumudesk | `render/schermate.html`, poi `node render/genera.js` (richiede Playwright) |
+| Schermate di Kumuframe (disegnate) e di Kumudesk (vere, in `render/kumudesk/`) | `render/schermate.html`, poi `node render/genera.js` (richiede Playwright) |
 | Esempi per settore | sezione `settori` in `index.html` |
 | Piattaforme nella chioma | `PADS` in `js/scene.js` |
 | Aspetto e gesti delle due persone | `js/figures.js`, `GUIDE` e `CLIENT` in `js/scene.js` |

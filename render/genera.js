@@ -7,7 +7,7 @@ const path = require('path'), fs = require('fs');
   const page = await browser.newPage({ viewport: { width: 1800, height: 1200 }, deviceScaleFactor: 1.6 });
   page.on('pageerror', e => console.error(e.message));
   await page.goto('file://' + path.join(__dirname, 'schermate.html'));
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]));
   for (const el of await page.$$('.shot')) {
     const id = await el.getAttribute('id');
     const png = (await el.screenshot({ omitBackground: true })).toString('base64');
