@@ -99,7 +99,22 @@ nav a:hover { color: var(--brand-deep); }
 .way li strong { color: var(--ink); }
 .way .intro { color: var(--ink); }
 
-/* Kumudesk */
+/* i due strumenti */
+.tools { background: var(--soil); color: #fff; }
+.tools h2 { max-width: 18ch; }
+.tools .intro, .tools p, .tools dd { color: #d5e2df; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 72px); }
+.pair article { background: #fff; color: var(--ink); border-radius: 12px; padding: clamp(26px, 3vw, 44px); display: flex; flex-direction: column; align-items: start; }
+.pair h3 { font-size: clamp(32px, 3.6vw, 50px); }
+.pair .role { margin: 8px 0 16px; color: var(--brand-deep); font-weight: 600; font-size: 19px; }
+.pair p { color: var(--soft); max-width: 46ch; }
+.pair a { margin-top: auto; padding-top: 24px; font-weight: 650; color: var(--ink); text-underline-offset: 5px; }
+.pair a:hover { color: var(--brand-deep); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4vw, 56px); }
+.facts dt { font-weight: 650; font-size: 19px; }
+.facts dd { margin-top: 8px; }
+
+/* Kumuframe e Kumudesk */
 .product { background: #edf3f2; }
 .desk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(36px, 6vw, 96px); align-items: end; }
 .desk .intro { margin: 0; font-size: 18px; }
@@ -160,6 +175,7 @@ footer a { margin-left: auto; padding: 10px 0; }
   .rail a:not(:hover):not(:focus-visible) { font-size: 0; }
 }
 @media (max-width: 1000px) {
+  nav a:first-child, nav a:last-child { display: none; }
   .free ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .desk { grid-template-columns: minmax(0, 1fr); }
 }
@@ -177,7 +193,7 @@ footer a { margin-left: auto; padding: 10px 0; }
   .chapters .lead { font-size: 20px; }
   h1 { font-size: 34px; }
   .button { margin-top: 20px; }
-  .two, .name, .way, .steps, .case, .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
+  .two, .name, .way, .steps, .case, .pair, .facts, .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-rows: none; row-gap: 56px; }
   .steps article { display: block; grid-row: auto; }
   .name > div { padding: 20px 0; }

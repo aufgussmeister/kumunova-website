@@ -1,4 +1,4 @@
-// Rigenera le immagini di Kumudesk da schermate.html: node render/genera.js
+// Rigenera le immagini di Kumuframe e Kumudesk da schermate.html: node render/genera.js
 // Richiede Playwright con Chromium.
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
